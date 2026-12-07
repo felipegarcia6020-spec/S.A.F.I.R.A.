@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1792,4 +1793,1722 @@
     loadFromSheets();
   </script>
 </body>
+=======
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SAFIRA — Asistente Personal</title>
+  <meta name="theme-color" content="#050811" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SAFIRA" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #050811;
+      --surface: rgba(13, 20, 38, 0.88);
+      --surface-2: #090e1c;
+      --text: #eef6ff;
+      --muted: #7f93b0;
+      --hud: #00e5ff;
+      --hud-glow: rgba(0, 229, 255, 0.28);
+      --jarvis: #ffb703;
+      --ok: #22c55e;
+      --border: rgba(0, 229, 255, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, var(--hud-glow), transparent 48%),
+        linear-gradient(180deg, #070c1a 0%, var(--bg) 100%);
+      color: var(--text);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header {
+      background: rgba(8, 13, 26, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--hud);
+      box-shadow: 0 0 10px var(--hud);
+    }
+
+    .brand h1 {
+      font-size: 1rem;
+      letter-spacing: 2px;
+      color: var(--hud);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select, button, textarea, input[type="text"], input[type="password"] {
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    select:focus, textarea:focus, input:focus {
+      border-color: var(--hud);
+      box-shadow: 0 0 0 2px var(--hud-glow);
+    }
+
+    button {
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    button:active { transform: scale(0.96); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-hud {
+      background: rgba(0, 229, 255, 0.12);
+      border-color: var(--hud);
+      color: var(--hud);
+      font-weight: 600;
+    }
+
+    .btn-voice {
+      background: rgba(255, 183, 3, 0.12);
+      border-color: var(--jarvis);
+      color: #ffd166;
+      font-weight: 600;
+    }
+
+    .btn-voice.active {
+      background: var(--jarvis);
+      color: #090d16;
+      box-shadow: 0 0 16px rgba(255, 183, 3, 0.55);
+    }
+
+    .btn-send {
+      background: var(--hud);
+      color: #04131c;
+      border: none;
+      font-weight: 700;
+      padding: 0 16px;
+      border-radius: 12px;
+    }
+
+    .web-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.78rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .web-pill input { accent-color: var(--hud); cursor: pointer; }
+
+    .main-shell {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      min-height: 0;
+    }
+
+    .avatar-stage {
+      border-right: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(10, 17, 34, 0.75), rgba(5, 8, 17, 0.95));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-frame {
+      width: 184px;
+      height: 184px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1px dashed var(--hud);
+      opacity: 0.45;
+      animation: spinSlow 18s linear infinite;
+      pointer-events: none;
+    }
+
+    .avatar-ring.hidden { display: none; }
+
+    .sound-wave {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--hud);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .avatar-stage.speaking .sound-wave {
+      animation: waveRipple 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .avatar-stage.speaking .sound-wave.w2 {
+      animation-delay: 0.52s;
+      border-color: var(--jarvis);
+    }
+
+    .avatar-stage.speaking .sound-wave.w3 {
+      animation-delay: 1.04s;
+    }
+
+    @keyframes waveRipple {
+      0% { transform: scale(0.88); opacity: 0.85; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+
+    .avatar-stage.speaking .avatar-svg {
+      animation: talkBob 0.38s ease-in-out infinite alternate;
+    }
+
+    .avatar-stage.speaking #animeMouth,
+    .avatar-stage.speaking #faceMouth {
+      animation: mouthTalk 0.24s ease-in-out infinite alternate;
+    }
+
+    @keyframes talkBob {
+      from { transform: translateY(0px) scale(1); }
+      to { transform: translateY(-2px) scale(1.03); }
+    }
+
+    @keyframes mouthTalk {
+      from { transform: scaleY(0.8); }
+      to { transform: scaleY(1.65); }
+    }
+
+    .avatar-stage.listening .avatar-ring {
+      border-color: var(--jarvis);
+      opacity: 0.9;
+      animation: spinFast 4s linear infinite;
+    }
+
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes spinFast { to { transform: rotate(-360deg); } }
+
+    .avatar-svg {
+      width: 156px;
+      height: 156px;
+      z-index: 2;
+      transition: transform 0.2s ease;
+    }
+
+    .avatar-sticker-pop {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 1.65rem;
+      z-index: 5;
+      opacity: 0;
+      transform: scale(0.4) rotate(-12deg);
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+    }
+
+    .avatar-sticker-pop.show {
+      animation: stickerPop 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes stickerPop {
+      0% { opacity: 0; transform: scale(0.35) rotate(-15deg) translateY(8px); }
+      20% { opacity: 1; transform: scale(1.15) rotate(6deg) translateY(-2px); }
+      75% { opacity: 1; transform: scale(1) rotate(-3deg) translateY(-4px); }
+      100% { opacity: 0; transform: scale(0.85) rotate(4deg) translateY(-12px); }
+    }
+
+    .state-badge {
+      font-size: 0.74rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--hud);
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .live-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+      max-width: 245px;
+      min-height: 18px;
+    }
+
+    .chat-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.assistant {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.sticker-msg {
+      background: transparent !important;
+      border: none !important;
+      padding: 4px 8px;
+      box-shadow: none;
+    }
+
+    .sticker-badge {
+      display: inline-block;
+      font-size: 2.8rem;
+      line-height: 1.15;
+      padding: 6px 12px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.14), rgba(13, 20, 38, 0.65));
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px var(--hud-glow);
+      animation: stickerFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes stickerFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg) scale(1); }
+      50% { transform: translateY(-5px) rotate(2.5deg) scale(1.05); }
+    }
+
+    .msg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    .speak-btn {
+      background: transparent;
+      border: none;
+      color: var(--hud);
+      padding: 0 2px;
+      font-size: 0.72rem;
+    }
+
+    .msg-sources {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.73rem;
+      color: var(--hud);
+    }
+
+    .msg-sources a {
+      color: var(--hud);
+      margin-right: 8px;
+      text-decoration: underline;
+    }
+
+    .composer-wrap {
+      border-top: 1px solid var(--border);
+      background: rgba(8, 13, 26, 0.92);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sticker-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px 0;
+      overflow-x: auto;
+    }
+
+    .sticker-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .sticker-chip:hover {
+      border-color: var(--hud);
+      background: rgba(0, 229, 255, 0.1);
+    }
+
+    .composer {
+      padding: 8px 12px 10px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .composer textarea {
+      flex: 1;
+      resize: none;
+      min-height: 42px;
+      max-height: 120px;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 12, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90dvh;
+      background: #0b1224;
+      border: 1px solid var(--hud);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 0 32px var(--hud-glow);
+    }
+
+    .modal-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-size: 0.95rem;
+      color: var(--hud);
+      letter-spacing: 1px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: #070c18;
+    }
+
+    .tab-btn {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 4px;
+      font-size: 0.76rem;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-btn.active {
+      color: var(--hud);
+      border-bottom-color: var(--hud);
+      background: rgba(0, 229, 255, 0.06);
+      font-weight: 600;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-pane { display: none; flex-direction: column; gap: 10px; }
+    .tab-pane.active { display: flex; }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.78rem; color: var(--muted); }
+    .hint { font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+    .evo-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .evo-title {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--jarvis);
+    }
+
+    .code-preview {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .slider-line { display: flex; flex-direction: column; gap: 3px; }
+    .slider-top { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); }
+    .slider-top strong { color: var(--text); }
+    input[type="range"] { width: 100%; accent-color: var(--hud); cursor: pointer; }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #070c18;
+    }
+
+    .mini-status { font-size: 0.74rem; color: var(--ok); }
+
+    @media (max-width: 760px) {
+      .main-shell {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+
+      .avatar-stage {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 10px 14px;
+        gap: 12px;
+      }
+
+      .avatar-frame {
+        width: 82px;
+        height: 82px;
+        flex-shrink: 0;
+      }
+
+      .avatar-svg {
+        width: 72px;
+        height: 72px;
+      }
+
+      .avatar-sticker-pop {
+        font-size: 1.2rem;
+        top: -2px;
+        right: -2px;
+      }
+
+      .avatar-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .live-sub {
+        text-align: left;
+        font-size: 0.72rem;
+        max-width: none;
+      }
+
+      .sticker-badge { font-size: 2.2rem; }
+      .msg { max-width: 90%; font-size: 0.88rem; }
+      header { padding: 8px 10px; }
+      .brand h1 { font-size: 0.9rem; letter-spacing: 1.4px; }
+      select { max-width: 118px; font-size: 0.76rem; padding: 6px 7px; }
+      button { font-size: 0.76rem; padding: 6px 8px; }
+      .web-pill { padding: 5px 7px; font-size: 0.74rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-dot" id="headerDot"></span>
+      <h1>SAFIRA</h1>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn-voice" id="jarvisBtn" title="Activa escucha por comando de voz">Voz OFF</button>
+      <select id="modeSelect" title="Modo de conversación">
+        <option value="conversacion">Conversación</option>
+        <option value="codigo">Código</option>
+        <option value="mentor">Mentor</option>
+        <option value="ingles">Inglés</option>
+      </select>
+      <label class="web-pill" title="Buscar en internet">
+        <input type="checkbox" id="webSearchToggle" checked />
+        <span>Web</span>
+      </label>
+      <button class="btn-hud" id="openSettingsBtn">Ajustes</button>
+    </div>
+  </header>
+
+  <div class="main-shell">
+    <section class="avatar-stage" id="avatarStage">
+      <div class="avatar-frame">
+        <div class="avatar-ring" id="avatarRing"></div>
+        <div class="sound-wave w1"></div>
+        <div class="sound-wave w2"></div>
+        <div class="sound-wave w3"></div>
+        <div class="avatar-sticker-pop" id="avatarStickerPop">✨</div>
+
+        <svg class="avatar-svg" viewBox="0 0 160 160" id="avatarSvg" aria-label="Avatar de SAFIRA">
+          <defs>
+            <radialGradient id="coreGrad" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="var(--hud)" stop-opacity="0.42" />
+              <stop offset="100%" stop-color="var(--hud)" stop-opacity="0.03" />
+            </radialGradient>
+          </defs>
+
+          <circle cx="80" cy="80" r="64" fill="url(#coreGrad)" stroke="var(--hud)" stroke-width="1.4" stroke-opacity="0.45" />
+
+          <g id="styleAnime">
+            <path d="M40 66 Q38 28 80 26 Q122 28 120 66 L125 106 Q114 98 110 82 L106 60 L54 60 L50 82 Q46 98 35 106 Z"
+                  fill="#0b1933" stroke="var(--hud)" stroke-width="1.6" />
+            <path d="M46 76 Q41 82 46 90" fill="none" stroke="var(--hud)" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M114 76 Q119 82 114 90" fill="none" stroke="var(--hud)" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M48 58 Q80 42 112 58 L107 96 Q96 116 80 120 Q64 116 53 96 Z"
+                  fill="#081326" stroke="var(--hud)" stroke-width="1.7" />
+            <ellipse cx="59" cy="88" rx="6" ry="2.8" fill="var(--hud)" fill-opacity="0.28" />
+            <ellipse cx="101" cy="88" rx="6" ry="2.8" fill="var(--hud)" fill-opacity="0.28" />
+            <g id="animeLeftEye">
+              <ellipse cx="64" cy="77" rx="7.5" ry="6.2" fill="var(--hud)" />
+              <circle cx="66.5" cy="74.5" r="2.3" fill="#ffffff" />
+              <circle cx="62" cy="79.5" r="1.2" fill="#ffffff" fill-opacity="0.75" />
+              <path d="M55 72 Q64 67 73 72" fill="none" stroke="#eef6ff" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+            <g id="animeRightEye">
+              <ellipse cx="96" cy="77" rx="7.5" ry="6.2" fill="var(--hud)" />
+              <circle cx="98.5" cy="74.5" r="2.3" fill="#ffffff" />
+              <circle cx="94" cy="79.5" r="1.2" fill="#ffffff" fill-opacity="0.75" />
+              <path d="M87 72 Q96 67 105 72" fill="none" stroke="#eef6ff" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+            <path d="M48 58 Q62 46 72 64 L77 52 L84 65 L92 51 L112 58 Q96 44 80 44 Q62 44 48 58 Z"
+                  fill="#0e2244" stroke="var(--hud)" stroke-width="1.4" />
+            <path id="animeMouth" d="M73 101 Q80 106 87 101" fill="none" stroke="var(--hud)" stroke-width="2.2" stroke-linecap="round" />
+          </g>
+
+          <g id="styleVisor" style="display:none">
+            <path d="M36 68 Q80 48 124 68 L116 96 Q80 112 44 96 Z" fill="#061224" stroke="var(--hud)" stroke-width="2" />
+            <line x1="48" y1="78" x2="112" y2="78" stroke="var(--hud)" stroke-width="1" stroke-opacity="0.35" />
+            <ellipse id="leftEye" cx="62" cy="80" rx="8" ry="5" fill="var(--hud)" />
+            <ellipse id="rightEye" cx="98" cy="80" rx="8" ry="5" fill="var(--hud)" />
+            <path id="mouthLine" d="M68 116 Q80 120 92 116" fill="none" stroke="var(--hud)" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+
+          <g id="styleCore" style="display:none">
+            <circle cx="80" cy="80" r="34" fill="#061224" stroke="var(--hud)" stroke-width="2" />
+            <circle id="corePupil" cx="80" cy="80" r="15" fill="var(--hud)" fill-opacity="0.85" />
+            <circle cx="80" cy="80" r="24" fill="none" stroke="var(--hud)" stroke-width="1" stroke-dasharray="4 4" />
+          </g>
+
+          <g id="styleFace" style="display:none">
+            <path d="M46 56 Q80 34 114 56 L106 106 Q80 128 54 106 Z" fill="#071326" stroke="var(--hud)" stroke-width="1.8" />
+            <ellipse id="faceLeftEye" cx="64" cy="76" rx="7" ry="4.5" fill="var(--hud)" />
+            <ellipse id="faceRightEye" cx="96" cy="76" rx="7" ry="4.5" fill="var(--hud)" />
+            <path id="faceMouth" d="M68 102 Q80 109 92 102" fill="none" stroke="var(--hud)" stroke-width="2.2" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="avatar-meta">
+        <div class="state-badge" id="stateBadge">En espera</div>
+        <div class="live-sub" id="liveSub">Lista para conversar o escuchar "Safira".</div>
+      </div>
+    </section>
+
+    <main class="chat-panel">
+      <div class="messages" id="messages"></div>
+      <div class="composer-wrap">
+        <div class="sticker-strip" aria-label="Stickers rápidos">
+          <button type="button" class="sticker-chip" data-sticker="😄">😄</button>
+          <button type="button" class="sticker-chip" data-sticker="🔥">🔥</button>
+          <button type="button" class="sticker-chip" data-sticker="💡">💡</button>
+          <button type="button" class="sticker-chip" data-sticker="🚀">🚀</button>
+          <button type="button" class="sticker-chip" data-sticker="👍">👍</button>
+          <button type="button" class="sticker-chip" data-sticker="❤️">❤️</button>
+          <button type="button" class="sticker-chip" data-sticker="🤔">🤔</button>
+          <button type="button" class="sticker-chip" data-sticker="✨">✨</button>
+        </div>
+        <div class="composer">
+          <textarea id="promptInput" rows="1" placeholder="Escribe un mensaje o envía un emoji/sticker..."></textarea>
+          <button class="btn-send" id="sendBtn">Enviar</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de Ajustes con 4 pestañas -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>CONFIGURACIÓN SAFIRA</h2>
+        <button id="closeSettingsBtn">✕</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tabAvatar">Avatar</button>
+        <button class="tab-btn" data-tab="tabVoice">Voz y Alma</button>
+        <button class="tab-btn" data-tab="tabEvo">Evolución</button>
+        <button class="tab-btn" data-tab="tabSystem">Memoria/API</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Pestaña 1: Avatar -->
+        <div class="tab-pane active" id="tabAvatar">
+          <div class="grid-2">
+            <div class="field">
+              <label>Estilo del avatar</label>
+              <select id="avatarStyleSelect">
+                <option value="anime">Anime</option>
+                <option value="visor">Visor Holográfico</option>
+                <option value="core">Núcleo Óptico</option>
+                <option value="face">Rostro Estilizado</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Color HUD</label>
+              <select id="avatarColorSelect">
+                <option value="#00e5ff">Cian Cuántico</option>
+                <option value="#22c55e">Esmeralda</option>
+                <option value="#ffb703">Ámbar Solar</option>
+                <option value="#a855f7">Violeta Nébula</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Expresión base</label>
+              <select id="avatarMoodSelect">
+                <option value="calm">Calmada</option>
+                <option value="happy">Amigable</option>
+                <option value="focused">Enfocada</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Anillo orbital</label>
+              <select id="avatarRingSelect">
+                <option value="true">Visible</option>
+                <option value="false">Oculto</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pestaña 2: Voz y Personalidad -->
+        <div class="tab-pane" id="tabVoice">
+          <div class="field">
+            <label>Personalidad</label>
+            <textarea id="personalityInput" rows="3"></textarea>
+          </div>
+
+          <div class="field">
+            <label>Voz del sistema</label>
+            <select id="voiceSelect">
+              <option value="">Automática según idioma</option>
+            </select>
+          </div>
+
+          <div class="slider-line">
+            <div class="slider-top"><span>Velocidad</span><strong id="rateVal">1.05x</strong></div>
+            <input type="range" id="voiceRate" min="0.6" max="1.6" step="0.05" value="1.05" />
+          </div>
+
+          <div class="slider-line">
+            <div class="slider-top"><span>Tono</span><strong id="pitchVal">1.00</strong></div>
+            <input type="range" id="voicePitch" min="0.6" max="1.5" step="0.05" value="1.00" />
+          </div>
+
+          <div class="slider-line">
+            <div class="slider-top"><span>Volumen</span><strong id="volumeVal">100%</strong></div>
+            <input type="range" id="voiceVolume" min="0.1" max="1.0" step="0.05" value="1.0" />
+          </div>
+
+          <div class="grid-2">
+            <button class="btn-voice" id="testVoiceBtn">▶ Probar voz</button>
+            <button id="resetVoiceBtn">Restaurar voz</button>
+          </div>
+        </div>
+
+        <!-- Pestaña 3: Autoevolución y Mejora Asistida -->
+        <div class="tab-pane" id="tabEvo">
+          <div class="field">
+            <label>¿Qué quieres que SAFIRA mejore o ajuste?</label>
+            <textarea id="evoGoalInput" rows="2" placeholder="Ej: Haz tu personalidad más ingeniosa y propón una mejora para la interfaz..."></textarea>
+            <span class="hint">SAFIRA propondrá cambios en su personalidad y generará un parche o prompt asistido para que lo apliques cuando quieras.</span>
+          </div>
+
+          <button class="btn-voice" id="generateEvoBtn">✦ Proponer evolución / mejora</button>
+
+          <div class="evo-box" id="evoResultBox" style="display:none;">
+            <div class="evo-title">1. Personalidad refinada propuesta</div>
+            <textarea id="evoPersonalityOut" rows="3"></textarea>
+            <button class="btn-hud" id="applyEvoPersonaBtn">Aplicar a Personalidad</button>
+
+            <div class="evo-title" style="margin-top:4px;">2. Mejora asistida (código / prompt / notas)</div>
+            <textarea class="code-preview" id="evoArtifactOut"></textarea>
+            <div class="grid-3">
+              <button id="copyEvoBtn">Copiar</button>
+              <button id="downloadEvoBtn">Descargar .md</button>
+              <button id="appendMemoryEvoBtn">A Memoria</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pestaña 4: Memoria, Sheets y API -->
+        <div class="tab-pane" id="tabSystem">
+          <div class="field">
+            <label>Memoria persistente</label>
+            <textarea id="memoryNotes" rows="3" placeholder="Tus metas, proyectos y preferencias..."></textarea>
+          </div>
+
+          <div class="field">
+            <label>Gemini API Key</label>
+            <input type="password" id="apiKeyInput" placeholder="AIza..." />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Modelo</label>
+              <input type="text" id="modelInput" placeholder="gemini-3.5-flash-lite" />
+            </div>
+            <div class="field">
+              <label>URL Google Apps Script</label>
+              <input type="text" id="sheetsUrlInput" placeholder="https://script.google.com/.../exec" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <button class="btn-hud" id="syncBtn">Sincronizar Sheets</button>
+            <button id="exportBtn">Exportar .json</button>
+          </div>
+
+          <button id="clearChatBtn" style="color:#fca5a5; border-color:rgba(248,113,113,0.35);">Borrar historial de chat</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="mini-status" id="statusText">Listo</span>
+        <button class="btn-send" id="saveAllSettingsBtn" style="padding: 8px 14px;">Guardar todo</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEYS = {
+      apiKey: "safira_api_key_v1",
+      model: "safira_model_v1",
+      sheetsUrl: "safira_sheets_url_v1",
+      messages: "safira_messages_v1",
+      memory: "safira_memory_v1",
+      personality: "safira_personality_v1",
+      mode: "safira_mode_v1",
+      webSearch: "safira_web_search_v1",
+      voicePrefs: "safira_voice_prefs_v1",
+      avatarPrefs: "safira_avatar_prefs_v1"
+    };
+
+    const DEFAULT_PERSONALITY = "Eres SAFIRA, mi asistente personal estilo anime/J.A.R.V.I.S.: cercana, aguda, directa, leal y con un toque de humor elegante. Respondes de forma clara y natural.";
+    const DEFAULT_VOICE = { voiceName: "", rate: 1.05, pitch: 1.0, volume: 1.0 };
+    const DEFAULT_AVATAR = { style: "anime", color: "#00e5ff", mood: "calm", ring: true };
+
+    const MODE_INSTRUCTIONS = {
+      conversacion: "Conversación general: charla con naturalidad, claridad y calidez sobre cualquier tema.",
+      codigo: "Modo código: prioriza soluciones limpias, prácticas y bien explicadas sin rellenos.",
+      mentor: "Modo mentor: guía el criterio técnico y el razonamiento paso a paso antes de dar respuestas cerradas.",
+      ingles: "Modo inglés: practica inglés de forma ágil y amable; corrige errores con breves explicaciones en español."
+    };
+
+    const messagesEl = document.getElementById("messages");
+    const promptInput = document.getElementById("promptInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const modeSelect = document.getElementById("modeSelect");
+    const webSearchToggle = document.getElementById("webSearchToggle");
+    const jarvisBtn = document.getElementById("jarvisBtn");
+
+    const avatarStage = document.getElementById("avatarStage");
+    const avatarRing = document.getElementById("avatarRing");
+    const avatarStickerPop = document.getElementById("avatarStickerPop");
+    const stateBadge = document.getElementById("stateBadge");
+    const liveSub = document.getElementById("liveSub");
+
+    const settingsModal = document.getElementById("settingsModal");
+    const openSettingsBtn = document.getElementById("openSettingsBtn");
+    const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+    const saveAllSettingsBtn = document.getElementById("saveAllSettingsBtn");
+    const statusText = document.getElementById("statusText");
+
+    const avatarStyleSelect = document.getElementById("avatarStyleSelect");
+    const avatarColorSelect = document.getElementById("avatarColorSelect");
+    const avatarMoodSelect = document.getElementById("avatarMoodSelect");
+    const avatarRingSelect = document.getElementById("avatarRingSelect");
+
+    const personalityInput = document.getElementById("personalityInput");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const voiceRate = document.getElementById("voiceRate");
+    const voicePitch = document.getElementById("voicePitch");
+    const voiceVolume = document.getElementById("voiceVolume");
+    const rateVal = document.getElementById("rateVal");
+    const pitchVal = document.getElementById("pitchVal");
+    const volumeVal = document.getElementById("volumeVal");
+    const testVoiceBtn = document.getElementById("testVoiceBtn");
+    const resetVoiceBtn = document.getElementById("resetVoiceBtn");
+
+    // Evolución
+    const evoGoalInput = document.getElementById("evoGoalInput");
+    const generateEvoBtn = document.getElementById("generateEvoBtn");
+    const evoResultBox = document.getElementById("evoResultBox");
+    const evoPersonalityOut = document.getElementById("evoPersonalityOut");
+    const evoArtifactOut = document.getElementById("evoArtifactOut");
+    const applyEvoPersonaBtn = document.getElementById("applyEvoPersonaBtn");
+    const copyEvoBtn = document.getElementById("copyEvoBtn");
+    const downloadEvoBtn = document.getElementById("downloadEvoBtn");
+    const appendMemoryEvoBtn = document.getElementById("appendMemoryEvoBtn");
+
+    const memoryNotes = document.getElementById("memoryNotes");
+    const apiKeyInput = document.getElementById("apiKeyInput");
+    const modelInput = document.getElementById("modelInput");
+    const sheetsUrlInput = document.getElementById("sheetsUrlInput");
+    const syncBtn = document.getElementById("syncBtn");
+    const exportBtn = document.getElementById("exportBtn");
+    const clearChatBtn = document.getElementById("clearChatBtn");
+
+    let chatHistory = JSON.parse(localStorage.getItem(KEYS.messages) || "[]");
+    let voicePrefs = { ...DEFAULT_VOICE, ...JSON.parse(localStorage.getItem(KEYS.voicePrefs) || "{}") };
+    let avatarPrefs = { ...DEFAULT_AVATAR, ...JSON.parse(localStorage.getItem(KEYS.avatarPrefs) || "{}") };
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let jarvisActive = false;
+    let isSpeaking = false;
+    let isProcessing = false;
+
+    function setStatus(msg) {
+      statusText.textContent = msg;
+    }
+
+    function openTabById(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === tabId));
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function isPureEmojiSticker(str) {
+      const trimmed = (str || "").trim();
+      if (!trimmed || trimmed.length > 10) return false;
+      const emojiRegex = /^(?:[\p{Emoji_Presentation}\p{Extended_Pictographic}](?:\uFE0F|\u200D[\p{Emoji_Presentation}\p{Extended_Pictographic}]|\uFE0F)?\s*){1,3}$/u;
+      return emojiRegex.test(trimmed);
+    }
+
+    function triggerAvatarSticker(emoji) {
+      avatarStickerPop.textContent = emoji;
+      avatarStickerPop.classList.remove("show");
+      void avatarStickerPop.offsetWidth;
+      avatarStickerPop.classList.add("show");
+    }
+
+    function setAvatarState(stateName, subMessage) {
+      avatarStage.classList.remove("speaking", "listening");
+      if (stateName === "Hablando") avatarStage.classList.add("speaking");
+      if (stateName === "Escuchando") avatarStage.classList.add("listening");
+      stateBadge.textContent = stateName;
+      if (subMessage) liveSub.textContent = subMessage;
+    }
+
+    function applyAvatarVisuals() {
+      const color = avatarPrefs.color || "#00e5ff";
+      document.documentElement.style.setProperty("--hud", color);
+      document.documentElement.style.setProperty("--hud-glow", hexToRgba(color, 0.28));
+
+      document.getElementById("styleAnime").style.display = avatarPrefs.style === "anime" ? "inline" : "none";
+      document.getElementById("styleVisor").style.display = avatarPrefs.style === "visor" ? "inline" : "none";
+      document.getElementById("styleCore").style.display = avatarPrefs.style === "core" ? "inline" : "none";
+      document.getElementById("styleFace").style.display = avatarPrefs.style === "face" ? "inline" : "none";
+
+      avatarRing.classList.toggle("hidden", avatarPrefs.ring === false);
+
+      const animeMouth = document.getElementById("animeMouth");
+      const mouthLine = document.getElementById("mouthLine");
+      const faceMouth = document.getElementById("faceMouth");
+      const leftEye = document.getElementById("leftEye");
+      const rightEye = document.getElementById("rightEye");
+
+      if (avatarPrefs.mood === "happy") {
+        animeMouth.setAttribute("d", "M71 100 Q80 109 89 100");
+        mouthLine.setAttribute("d", "M66 114 Q80 125 94 114");
+        faceMouth.setAttribute("d", "M66 100 Q80 112 94 100");
+        leftEye.setAttribute("ry", "5.5");
+        rightEye.setAttribute("ry", "5.5");
+      } else if (avatarPrefs.mood === "focused") {
+        animeMouth.setAttribute("d", "M74 102 L86 102");
+        mouthLine.setAttribute("d", "M70 116 L90 116");
+        faceMouth.setAttribute("d", "M70 104 L90 104");
+        leftEye.setAttribute("ry", "3.5");
+        rightEye.setAttribute("ry", "3.5");
+      } else {
+        animeMouth.setAttribute("d", "M73 101 Q80 106 87 101");
+        mouthLine.setAttribute("d", "M68 116 Q80 120 92 116");
+        faceMouth.setAttribute("d", "M68 102 Q80 107 92 102");
+        leftEye.setAttribute("ry", "5");
+        rightEye.setAttribute("ry", "5");
+      }
+    }
+
+    function syncAvatarInputsFromPrefs() {
+      avatarStyleSelect.value = avatarPrefs.style;
+      avatarColorSelect.value = avatarPrefs.color;
+      avatarMoodSelect.value = avatarPrefs.mood;
+      avatarRingSelect.value = String(avatarPrefs.ring !== false);
+      applyAvatarVisuals();
+    }
+
+    function updateVoiceLabels() {
+      rateVal.textContent = `${Number(voicePrefs.rate).toFixed(2)}x`;
+      pitchVal.textContent = Number(voicePrefs.pitch).toFixed(2);
+      volumeVal.textContent = `${Math.round(Number(voicePrefs.volume) * 100)}%`;
+    }
+
+    function syncVoiceInputsFromPrefs() {
+      voiceRate.value = voicePrefs.rate;
+      voicePitch.value = voicePrefs.pitch;
+      voiceVolume.value = voicePrefs.volume;
+      if (voicePrefs.voiceName) voiceSelect.value = voicePrefs.voiceName;
+      updateVoiceLabels();
+    }
+
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      const selected = voicePrefs.voiceName || voiceSelect.value;
+      voiceSelect.innerHTML = '<option value="">Automática según idioma</option>';
+
+      const sorted = [...voices].sort((a, b) => {
+        const pa = /^(es|en)/i.test(a.lang) ? 0 : 1;
+        const pb = /^(es|en)/i.test(b.lang) ? 0 : 1;
+        return pa - pb || a.lang.localeCompare(b.lang);
+      });
+
+      sorted.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+      if (selected) voiceSelect.value = selected;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => openTabById(btn.dataset.tab));
+    });
+
+    openSettingsBtn.addEventListener("click", () => {
+      apiKeyInput.value = localStorage.getItem(KEYS.apiKey) || "";
+      modelInput.value = localStorage.getItem(KEYS.model) || "gemini-3.5-flash-lite";
+      sheetsUrlInput.value = localStorage.getItem(KEYS.sheetsUrl) || "";
+      settingsModal.classList.add("open");
+    });
+
+    closeSettingsBtn.addEventListener("click", () => settingsModal.classList.remove("open"));
+    settingsModal.addEventListener("click", (e) => {
+      if (e.target === settingsModal) settingsModal.classList.remove("open");
+    });
+
+    [avatarStyleSelect, avatarColorSelect, avatarMoodSelect, avatarRingSelect].forEach(el => {
+      el.addEventListener("change", () => {
+        avatarPrefs = {
+          style: avatarStyleSelect.value,
+          color: avatarColorSelect.value,
+          mood: avatarMoodSelect.value,
+          ring: avatarRingSelect.value === "true"
+        };
+        applyAvatarVisuals();
+      });
+    });
+
+    [voiceRate, voicePitch, voiceVolume].forEach(el => {
+      el.addEventListener("input", () => {
+        voicePrefs.rate = parseFloat(voiceRate.value);
+        voicePrefs.pitch = parseFloat(voicePitch.value);
+        voicePrefs.volume = parseFloat(voiceVolume.value);
+        updateVoiceLabels();
+      });
+    });
+
+    voiceSelect.addEventListener("change", () => {
+      voicePrefs.voiceName = voiceSelect.value;
+    });
+
+    function saveAllLocal() {
+      localStorage.setItem(KEYS.messages, JSON.stringify(chatHistory));
+      localStorage.setItem(KEYS.memory, memoryNotes.value);
+      localStorage.setItem(KEYS.personality, personalityInput.value);
+      localStorage.setItem(KEYS.voicePrefs, JSON.stringify(voicePrefs));
+      localStorage.setItem(KEYS.avatarPrefs, JSON.stringify(avatarPrefs));
+      localStorage.setItem(KEYS.apiKey, apiKeyInput.value.trim());
+      localStorage.setItem(KEYS.model, (modelInput.value || "gemini-3.5-flash-lite").trim());
+      localStorage.setItem(KEYS.sheetsUrl, sheetsUrlInput.value.trim());
+    }
+
+    function packProfileForSheets() {
+      return JSON.stringify({
+        personality: personalityInput.value.trim(),
+        notes: memoryNotes.value.trim(),
+        voicePrefs,
+        avatarPrefs
+      });
+    }
+
+    function unpackProfileFromSheets(raw) {
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          if (typeof parsed.personality === "string" && parsed.personality.trim()) {
+            personalityInput.value = parsed.personality;
+          }
+          if (typeof parsed.notes === "string") {
+            memoryNotes.value = parsed.notes;
+          }
+          if (parsed.voicePrefs) {
+            voicePrefs = { ...DEFAULT_VOICE, ...parsed.voicePrefs };
+            syncVoiceInputsFromPrefs();
+          }
+          if (parsed.avatarPrefs) {
+            avatarPrefs = { ...DEFAULT_AVATAR, ...parsed.avatarPrefs };
+            syncAvatarInputsFromPrefs();
+          }
+          return;
+        }
+      } catch (_) {}
+      memoryNotes.value = raw;
+    }
+
+    saveAllSettingsBtn.addEventListener("click", async () => {
+      saveAllLocal();
+      setStatus("Guardando en nube...");
+      const ok = await postToSheets({ action: "save_memory", memory: packProfileForSheets() });
+      setStatus(ok ? "Guardado en Sheets y local" : "Guardado local");
+      setTimeout(() => settingsModal.classList.remove("open"), 450);
+    });
+
+    // --- Módulo de Autoevolución y Mejora Asistida ---
+    async function runEvolutionProposal(customGoal = null) {
+      const goal = (customGoal !== null ? customGoal : evoGoalInput.value).trim();
+      const apiKey = (apiKeyInput.value || localStorage.getItem(KEYS.apiKey) || "").trim();
+      const model = (modelInput.value || localStorage.getItem(KEYS.model) || "gemini-3.5-flash-lite").trim();
+
+      if (!apiKey) {
+        setStatus("Configura tu Gemini API Key primero");
+        openTabById("tabSystem");
+        return;
+      }
+
+      generateEvoBtn.disabled = true;
+      setStatus("SAFIRA está analizando su evolución...");
+
+      const recentCtx = chatHistory.slice(-8).map(m => `${m.role}: ${m.content}`).join("\n");
+      const prompt = [
+        "Eres SAFIRA, una asistente personal en HTML/JS/CSS con memoria y voz.",
+        "Analiza tu personalidad actual, memoria y contexto reciente, y propón una evolución concreta.",
+        `Personalidad actual:\n${personalityInput.value.trim() || DEFAULT_PERSONALITY}`,
+        `Memoria actual:\n${memoryNotes.value.trim() || "(vacía)"}`,
+        recentCtx ? `Conversación reciente:\n${recentCtx}` : "",
+        `Objetivo / pedido de mejora:\n${goal || "Refina tu personalidad para ser aún más útil, cercana y ágil, y sugiere una mejora práctica para tu código o flujo de trabajo."}`,
+        "Responde ÚNICAMENTE con un objeto JSON válido con estas tres claves exactas:",
+        '{"refined_personality": "...", "assisted_improvement": "...", "memory_suggestion": "..."}'
+      ].filter(Boolean).join("\n\n");
+
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || "Error al generar evolución");
+
+        const rawJson = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        const parsed = JSON.parse(rawJson);
+
+        evoPersonalityOut.value = parsed.refined_personality || personalityInput.value;
+        evoArtifactOut.value = parsed.assisted_improvement || "";
+        evoResultBox.dataset.memorySuggestion = parsed.memory_suggestion || "";
+        evoResultBox.style.display = "flex";
+        setStatus("Propuesta lista");
+      } catch (err) {
+        setStatus(`Error: ${err.message}`);
+      } finally {
+        generateEvoBtn.disabled = false;
+      }
+    }
+
+    generateEvoBtn.addEventListener("click", () => runEvolutionProposal());
+
+    applyEvoPersonaBtn.addEventListener("click", async () => {
+      personalityInput.value = evoPersonalityOut.value.trim();
+      saveAllLocal();
+      const ok = await postToSheets({ action: "save_memory", memory: packProfileForSheets() });
+      setStatus(ok ? "Personalidad aplicada y sincronizada" : "Personalidad aplicada en local");
+    });
+
+    appendMemoryEvoBtn.addEventListener("click", () => {
+      const sug = (evoResultBox.dataset.memorySuggestion || evoGoalInput.value).trim();
+      if (!sug) return;
+      memoryNotes.value = memoryNotes.value.trim()
+        ? `${memoryNotes.value.trim()}\n• ${sug}`
+        : `• ${sug}`;
+      saveAllLocal();
+      setStatus("Añadido a memoria");
+    });
+
+    copyEvoBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(evoArtifactOut.value);
+        setStatus("Copiado al portapapeles");
+      } catch (_) {
+        setStatus("Selecciona y copia el texto");
+      }
+    });
+
+    downloadEvoBtn.addEventListener("click", () => {
+      const content = `# Mejora Asistida de SAFIRA\n\n## Personalidad sugerida\n${evoPersonalityOut.value}\n\n## Propuesta / Código / Prompt\n${evoArtifactOut.value}\n`;
+      const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "safira-evolucion.md";
+      a.click();
+      setStatus("Descargado safira-evolucion.md");
+    });
+
+    function renderMessages() {
+      messagesEl.innerHTML = "";
+      if (chatHistory.length === 0) {
+        addBubble("assistant", "Hola, soy SAFIRA. Puedo conversar, buscar en la web, reaccionar con stickers y evolucionar mi personalidad o proponerte mejoras en Ajustes.");
+        return;
+      }
+      chatHistory.forEach(m => addBubble(m.role, m.content, m.mode, m.sources || []));
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function addBubble(role, text, mode = "", sources = []) {
+      const wrap = document.createElement("div");
+      const asSticker = isPureEmojiSticker(text);
+      wrap.className = `msg ${role}${asSticker ? " sticker-msg" : ""}`;
+
+      const head = document.createElement("div");
+      head.className = "msg-head";
+      const tag = document.createElement("span");
+      tag.textContent = role === "user" ? `Tú · ${mode}` : `SAFIRA · ${mode}`;
+      head.appendChild(tag);
+
+      if (!asSticker && role === "assistant" && "speechSynthesis" in window) {
+        const b = document.createElement("button");
+        b.className = "speak-btn";
+        b.textContent = "🔊";
+        b.title = "Leer en voz alta";
+        b.onclick = () => speakText(text);
+        head.appendChild(b);
+      }
+
+      wrap.appendChild(head);
+
+      if (asSticker) {
+        const badge = document.createElement("span");
+        badge.className = "sticker-badge";
+        badge.textContent = text.trim();
+        wrap.appendChild(badge);
+        if (role === "user") triggerAvatarSticker(text.trim());
+      } else {
+        const body = document.createElement("div");
+        body.textContent = text;
+        wrap.appendChild(body);
+      }
+
+      if (Array.isArray(sources) && sources.length > 0) {
+        const src = document.createElement("div");
+        src.className = "msg-sources";
+        src.textContent = "Fuentes: ";
+        sources.slice(0, 3).forEach(s => {
+          const a = document.createElement("a");
+          a.href = s.uri;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = s.title || "Enlace";
+          src.appendChild(a);
+        });
+        wrap.appendChild(src);
+      }
+
+      messagesEl.appendChild(wrap);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function cleanSpeech(t) {
+      return t
+        .replace(/```[\s\S]*?```/g, " Dejé el código en pantalla. ")
+        .replace(/[*#_`>~-]/g, "")
+        .replace(/https?:\/\/\S+/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function speakText(rawText) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const text = cleanSpeech(rawText);
+      if (!text) return;
+
+      const u = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const langPrefix = modeSelect.value === "ingles" ? "en" : "es";
+
+      let chosen = voicePrefs.voiceName ? voices.find(v => v.name === voicePrefs.voiceName) : null;
+      if (!chosen) {
+        chosen = voices.find(v => v.lang.toLowerCase().startsWith(langPrefix) && /sabina|helena|paulina|google|natural|neural/i.test(v.name))
+          || voices.find(v => v.lang.toLowerCase().startsWith(langPrefix));
+      }
+      if (chosen) {
+        u.voice = chosen;
+        u.lang = chosen.lang;
+      } else {
+        u.lang = langPrefix === "en" ? "en-US" : "es-CO";
+      }
+
+      u.rate = Number(voicePrefs.rate) || 1.05;
+      u.pitch = Number(voicePrefs.pitch) || 1.0;
+      u.volume = Number(voicePrefs.volume) || 1.0;
+
+      u.onstart = () => {
+        isSpeaking = true;
+        if (recognition) try { recognition.stop(); } catch (_) {}
+        setAvatarState("Hablando", "Transmitiendo respuesta...");
+      };
+
+      u.onend = () => {
+        isSpeaking = false;
+        if (jarvisActive && !isProcessing) {
+          setAvatarState("Escuchando", 'Di "Safira" seguido de tu orden.');
+          startListening();
+        } else {
+          setAvatarState("En espera", "Lista cuando quieras.");
+        }
+      };
+
+      u.onerror = () => {
+        isSpeaking = false;
+        if (jarvisActive && !isProcessing) startListening();
+      };
+
+      window.speechSynthesis.speak(u);
+    }
+
+    testVoiceBtn.addEventListener("click", () => {
+      speakText(modeSelect.value === "ingles"
+        ? "Anime avatar and voice waves ready."
+        : "Avatar anime y ondas de voz calibrados.");
+    });
+
+    resetVoiceBtn.addEventListener("click", () => {
+      voicePrefs = { ...DEFAULT_VOICE };
+      syncVoiceInputsFromPrefs();
+      setStatus("Voz restaurada");
+    });
+
+    function initRecognition() {
+      if (!SpeechRecognition) {
+        alert("Usa Chrome o Edge para comando de voz continuo.");
+        return false;
+      }
+      recognition = new SpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+
+      recognition.onresult = (event) => {
+        if (isSpeaking || isProcessing) return;
+        let interim = "";
+        let finalText = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const chunk = event.results[i][0].transcript;
+          if (event.results[i].isFinal) finalText += chunk;
+          else interim += chunk;
+        }
+        const heard = (finalText || interim).trim();
+        if (heard) liveSub.textContent = `Oído: "${heard}"`;
+        if (finalText.trim()) handleVoiceCommand(finalText.trim());
+      };
+
+      recognition.onerror = (e) => {
+        if (e.error === "not-allowed") {
+          setJarvisActive(false);
+          liveSub.textContent = "Permiso de micrófono denegado.";
+        }
+      };
+
+      recognition.onend = () => {
+        if (jarvisActive && !isSpeaking && !isProcessing) {
+          setTimeout(startListening, 250);
+        }
+      };
+      return true;
+    }
+
+    function startListening() {
+      if (!jarvisActive || !recognition || isSpeaking || isProcessing) return;
+      recognition.lang = modeSelect.value === "ingles" ? "en-US" : "es-CO";
+      try { recognition.start(); } catch (_) {}
+    }
+
+    function handleVoiceCommand(transcript) {
+      const match = transcript.match(/(?:oye\s+|hola\s+)?(?:safira|zafira|saphira)[,:\s]*(.*)/i);
+      if (!match) return;
+
+      const cmd = (match[1] || "").trim();
+      if (!cmd) {
+        speakText("Dime, ¿en qué te ayudo?");
+        return;
+      }
+      if (/modo c[oó]digo/i.test(cmd)) { modeSelect.value = "codigo"; speakText("Modo código activado."); return; }
+      if (/modo mentor/i.test(cmd)) { modeSelect.value = "mentor"; speakText("Modo mentor activado."); return; }
+      if (/modo ingl[eé]s/i.test(cmd)) { modeSelect.value = "ingles"; speakText("English mode active."); return; }
+      if (/modo conversaci[oó]n/i.test(cmd)) { modeSelect.value = "conversacion"; speakText("Modo conversación activado."); return; }
+
+      if (/evoluciona|mejora tu personalidad|prop[oó]n una mejora/i.test(cmd)) {
+        evoGoalInput.value = cmd;
+        settingsModal.classList.add("open");
+        openTabById("tabEvo");
+        runEvolutionProposal(cmd);
+        speakText("Abriendo módulo de evolución para preparar una propuesta.");
+        return;
+      }
+
+      sendMessage(cmd, true);
+    }
+
+    function setJarvisActive(active) {
+      jarvisActive = active;
+      jarvisBtn.classList.toggle("active", active);
+      jarvisBtn.textContent = active ? "Voz ON" : "Voz OFF";
+
+      if (active) {
+        if (!recognition && !initRecognition()) {
+          jarvisActive = false;
+          jarvisBtn.classList.remove("active");
+          jarvisBtn.textContent = "Voz OFF";
+          return;
+        }
+        setAvatarState("Escuchando", 'Di "Safira" seguido de tu pregunta.');
+        startListening();
+        speakText("Safira en línea.");
+      } else {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        if (recognition) try { recognition.stop(); } catch (_) {}
+        setAvatarState("En espera", "Modo voz desactivado.");
+      }
+    }
+
+    jarvisBtn.addEventListener("click", () => setJarvisActive(!jarvisActive));
+
+    async function loadFromSheets() {
+      const sheetsUrl = localStorage.getItem(KEYS.sheetsUrl) || "";
+      if (!sheetsUrl) return;
+      setStatus("Sincronizando...");
+      try {
+        const res = await fetch(sheetsUrl);
+        const data = await res.json();
+        if (data.ok) {
+          if (typeof data.memory === "string") unpackProfileFromSheets(data.memory);
+          if (Array.isArray(data.messages)) chatHistory = data.messages;
+          saveAllLocal();
+          renderMessages();
+          setStatus("Sincronizado");
+        }
+      } catch (_) {
+        setStatus("Sin red (local)");
+      }
+    }
+
+    async function postToSheets(payload) {
+      const sheetsUrl = localStorage.getItem(KEYS.sheetsUrl) || "";
+      if (!sheetsUrl) return false;
+      try {
+        const res = await fetch(sheetsUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        return Boolean(data.ok);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function buildSystemPrompt(viaVoice = false) {
+      const mode = modeSelect.value;
+      const persona = personalityInput.value.trim() || DEFAULT_PERSONALITY;
+      const mem = memoryNotes.value.trim();
+
+      return [
+        "Eres SAFIRA, un asistente personal.",
+        `Personalidad:\n${persona}`,
+        MODE_INSTRUCTIONS[mode] || MODE_INSTRUCTIONS.conversacion,
+        viaVoice ? "Responde en voz alta de forma breve, natural y fluida, sin listas largas ni símbolos." : "",
+        mem ? `Contexto persistente:\n${mem}` : ""
+      ].filter(Boolean).join("\n\n");
+    }
+
+    async function sendMessage(overrideText = null, viaVoice = false) {
+      const text = (overrideText !== null ? overrideText : promptInput.value).trim();
+      if (!text || isProcessing) return;
+
+      const apiKey = localStorage.getItem(KEYS.apiKey) || "";
+      const model = localStorage.getItem(KEYS.model) || "gemini-3.5-flash-lite";
+
+      if (!apiKey) {
+        settingsModal.classList.add("open");
+        openTabById("tabSystem");
+        setStatus("Ingresa tu Gemini API Key");
+        return;
+      }
+
+      const mode = modeSelect.value;
+      const useWeb = webSearchToggle.checked;
+      const stickerSent = isPureEmojiSticker(text);
+
+      if (overrideText === null) {
+        promptInput.value = "";
+        promptInput.style.height = "42px";
+      }
+
+      isProcessing = true;
+      sendBtn.disabled = true;
+      setAvatarState("Procesando", stickerSent ? "Reaccionando a tu sticker..." : (useWeb ? "Consultando web y razonando..." : "Analizando solicitud..."));
+
+      chatHistory.push({ role: "user", content: text, mode });
+      localStorage.setItem(KEYS.messages, JSON.stringify(chatHistory));
+      renderMessages();
+      postToSheets({ action: "add_message", role: "user", mode, content: text });
+
+      const contents = chatHistory.slice(-16).map(m => ({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [{ text: m.content }]
+      }));
+
+      const extraPrompt = stickerSent
+        ? "\n\nEl usuario envió un emoji/sticker. Responde con una reacción breve, natural y en sintonía con tu personalidad (y si encaja, incluye un emoji expresivo al final)."
+        : "";
+
+      const body = {
+        system_instruction: { parts: [{ text: buildSystemPrompt(viaVoice) + extraPrompt }] },
+        contents
+      };
+      if (useWeb) body.tools = [{ google_search: {} }];
+
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || "Error de API");
+
+        const cand = data.candidates?.[0];
+        const reply = cand?.content?.parts?.map(p => p.text).filter(Boolean).join("\n") || "Sin respuesta.";
+        const sources = (cand?.groundingMetadata?.groundingChunks || []).map(c => c.web).filter(w => w && w.uri);
+
+        const replyStickerMatch = reply.match(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/u);
+        if (replyStickerMatch) triggerAvatarSticker(replyStickerMatch[0]);
+
+        chatHistory.push({ role: "assistant", content: reply, mode, sources });
+        localStorage.setItem(KEYS.messages, JSON.stringify(chatHistory));
+        renderMessages();
+
+        if (viaVoice || jarvisActive) speakText(reply);
+        else setAvatarState("En espera", "Respuesta lista.");
+
+        await postToSheets({ action: "add_message", role: "assistant", mode, content: reply });
+      } catch (err) {
+        addBubble("assistant", `Error: ${err.message}`, mode);
+        setAvatarState("En espera", "Ocurrió un error.");
+      } finally {
+        isProcessing = false;
+        sendBtn.disabled = false;
+        if (jarvisActive && !isSpeaking) startListening();
+      }
+    }
+
+    document.querySelectorAll(".sticker-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        sendMessage(chip.dataset.sticker, false);
+      });
+    });
+
+    syncBtn.addEventListener("click", loadFromSheets);
+
+    exportBtn.addEventListener("click", () => {
+      saveAllLocal();
+      const blob = new Blob([JSON.stringify({
+        exportedAt: new Date().toISOString(),
+        avatarPrefs,
+        voicePrefs,
+        personality: personalityInput.value,
+        memory: memoryNotes.value,
+        messages: chatHistory
+      }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "safira-backup.json";
+      a.click();
+      setStatus("Respaldo descargado");
+    });
+
+    clearChatBtn.addEventListener("click", async () => {
+      if (!confirm("¿Borrar historial de chat?")) return;
+      chatHistory = [];
+      localStorage.setItem(KEYS.messages, "[]");
+      renderMessages();
+      await postToSheets({ action: "clear_messages" });
+      setStatus("Historial borrado");
+    });
+
+    modeSelect.addEventListener("change", () => {
+      localStorage.setItem(KEYS.mode, modeSelect.value);
+      if (jarvisActive && recognition) try { recognition.stop(); } catch (_) {}
+    });
+
+    webSearchToggle.addEventListener("change", () => {
+      localStorage.setItem(KEYS.webSearch, String(webSearchToggle.checked));
+    });
+
+    sendBtn.addEventListener("click", () => sendMessage());
+    promptInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+    promptInput.addEventListener("input", () => {
+      promptInput.style.height = "42px";
+      promptInput.style.height = `${Math.min(promptInput.scrollHeight, 120)}px`;
+    });
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    personalityInput.value = localStorage.getItem(KEYS.personality) || DEFAULT_PERSONALITY;
+    memoryNotes.value = localStorage.getItem(KEYS.memory) || "";
+    modeSelect.value = localStorage.getItem(KEYS.mode) || "conversacion";
+    webSearchToggle.checked = localStorage.getItem(KEYS.webSearch) !== "false";
+    syncAvatarInputsFromPrefs();
+    syncVoiceInputsFromPrefs();
+    renderMessages();
+    loadFromSheets();
+  </script>
+</body>
+>>>>>>> 0d4e4884f907e4845b09963a70d737fbc07e9c52
 </html>
