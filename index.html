@@ -38,34 +38,37 @@
     }
 
     header {
-      background: rgba(8, 13, 26, 0.9);
+      background: rgba(8, 13, 26, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       z-index: 10;
+      min-width: 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .brand-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--hud);
       box-shadow: 0 0 10px var(--hud);
+      flex-shrink: 0;
     }
 
     .brand h1 {
-      font-size: 1rem;
-      letter-spacing: 2px;
+      font-size: 0.95rem;
+      letter-spacing: 1.6px;
       color: var(--hud);
       font-weight: 700;
     }
@@ -73,7 +76,9 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      min-width: 0;
+      flex-shrink: 1;
     }
 
     select, button, textarea, input[type="text"], input[type="password"] {
@@ -82,7 +87,7 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 7px 10px;
+      padding: 7px 9px;
       font-size: 0.82rem;
       outline: none;
     }
@@ -98,22 +103,23 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     button:active { transform: scale(0.96); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-hud {
-      background: rgba(0, 229, 255, 0.12);
+      background: rgba(0, 229, 255, 0.14);
       border-color: var(--hud);
       color: var(--hud);
       font-weight: 600;
     }
 
     .btn-voice {
-      background: rgba(255, 183, 3, 0.12);
+      background: rgba(255, 183, 3, 0.14);
       border-color: var(--jarvis);
       color: #ffd166;
       font-weight: 600;
@@ -125,12 +131,26 @@
       box-shadow: 0 0 16px rgba(255, 183, 3, 0.55);
     }
 
+    .btn-mic-once {
+      background: rgba(255, 183, 3, 0.12);
+      border-color: rgba(255, 183, 3, 0.45);
+      color: #ffd166;
+      padding: 0 11px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+
+    .btn-mic-once.recording {
+      background: var(--jarvis);
+      color: #090d16;
+    }
+
     .btn-send {
       background: var(--hud);
       color: #04131c;
       border: none;
       font-weight: 700;
-      padding: 0 16px;
+      padding: 0 14px;
       border-radius: 12px;
     }
 
@@ -138,13 +158,14 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 6px 8px;
+      padding: 6px 7px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .web-pill input { accent-color: var(--hud); cursor: pointer; }
@@ -276,18 +297,18 @@
     }
 
     .state-badge {
-      font-size: 0.74rem;
-      letter-spacing: 1.2px;
+      font-size: 0.72rem;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
       color: var(--hud);
       background: rgba(0, 229, 255, 0.08);
       border: 1px solid var(--border);
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
 
     .live-sub {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
       text-align: center;
       max-width: 245px;
@@ -418,20 +439,21 @@
     }
 
     .composer {
-      padding: 8px 12px 10px;
+      padding: 8px 10px 10px;
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: flex-end;
     }
 
     .composer textarea {
       flex: 1;
+      min-width: 0;
       resize: none;
-      min-height: 42px;
-      max-height: 120px;
+      min-height: 40px;
+      max-height: 110px;
       border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
+      padding: 9px 11px;
+      font-size: 0.88rem;
     }
 
     .modal-backdrop {
@@ -568,23 +590,23 @@
         border-bottom: 1px solid var(--border);
         flex-direction: row;
         justify-content: flex-start;
-        padding: 10px 14px;
-        gap: 12px;
+        padding: 9px 12px;
+        gap: 10px;
       }
 
       .avatar-frame {
-        width: 82px;
-        height: 82px;
+        width: 74px;
+        height: 74px;
         flex-shrink: 0;
       }
 
       .avatar-svg {
-        width: 72px;
-        height: 72px;
+        width: 64px;
+        height: 64px;
       }
 
       .avatar-sticker-pop {
-        font-size: 1.2rem;
+        font-size: 1.15rem;
         top: -2px;
         right: -2px;
       }
@@ -593,7 +615,8 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 4px;
+        gap: 3px;
+        min-width: 0;
       }
 
       .live-sub {
@@ -604,11 +627,16 @@
 
       .sticker-badge { font-size: 2.2rem; }
       .msg { max-width: 90%; font-size: 0.88rem; }
-      header { padding: 8px 10px; }
-      .brand h1 { font-size: 0.9rem; letter-spacing: 1.4px; }
-      select { max-width: 118px; font-size: 0.76rem; padding: 6px 7px; }
-      button { font-size: 0.76rem; padding: 6px 8px; }
-      .web-pill { padding: 5px 7px; font-size: 0.74rem; }
+
+      header { padding: 8px 8px; gap: 4px; }
+      .brand-dot { display: none; }
+      .brand h1 { font-size: 0.82rem; letter-spacing: 1px; }
+      .top-actions { gap: 4px; }
+      select { width: 92px; max-width: 96px; font-size: 0.72rem; padding: 5px 5px; border-radius: 8px; }
+      button { font-size: 0.72rem; padding: 6px 7px; border-radius: 8px; }
+      .web-pill { padding: 5px 6px; font-size: 0.7rem; gap: 2px; border-radius: 8px; }
+      .web-label-full { display: none; }
+      .btn-send { padding: 0 11px; }
     }
   </style>
 </head>
@@ -620,16 +648,16 @@
     </div>
 
     <div class="top-actions">
-      <button class="btn-voice" id="jarvisBtn" title="Activa escucha por comando de voz">Voz OFF</button>
+      <button class="btn-voice" id="jarvisBtn" title="Activa escucha continua por comando de voz">Voz OFF</button>
       <select id="modeSelect" title="Modo de conversación">
-        <option value="conversacion">Conversación</option>
+        <option value="conversacion">Chat</option>
         <option value="codigo">Código</option>
         <option value="mentor">Mentor</option>
         <option value="ingles">Inglés</option>
       </select>
       <label class="web-pill" title="Buscar en internet">
         <input type="checkbox" id="webSearchToggle" checked />
-        <span>Web</span>
+        <span>W<span class="web-label-full">eb</span></span>
       </label>
       <button class="btn-hud" id="openSettingsBtn">Ajustes</button>
     </div>
@@ -723,14 +751,14 @@
           <button type="button" class="sticker-chip" data-sticker="✨">✨</button>
         </div>
         <div class="composer">
-          <textarea id="promptInput" rows="1" placeholder="Escribe un mensaje o envía un emoji/sticker..."></textarea>
+          <textarea id="promptInput" rows="1" placeholder="Escribe un mensaje o sticker..."></textarea>
+          <button type="button" class="btn-mic-once" id="micOnceBtn" title="Dictar por voz">🎤</button>
           <button class="btn-send" id="sendBtn">Enviar</button>
         </div>
       </div>
     </main>
   </div>
 
-  <!-- Modal de Ajustes con 4 pestañas -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -746,7 +774,6 @@
       </div>
 
       <div class="modal-body">
-        <!-- Pestaña 1: Avatar -->
         <div class="tab-pane active" id="tabAvatar">
           <div class="grid-2">
             <div class="field">
@@ -788,7 +815,6 @@
           </div>
         </div>
 
-        <!-- Pestaña 2: Voz y Personalidad -->
         <div class="tab-pane" id="tabVoice">
           <div class="field">
             <label>Personalidad</label>
@@ -823,7 +849,6 @@
           </div>
         </div>
 
-        <!-- Pestaña 3: Autoevolución y Mejora Asistida -->
         <div class="tab-pane" id="tabEvo">
           <div class="field">
             <label>¿Qué quieres que SAFIRA mejore o ajuste?</label>
@@ -848,7 +873,6 @@
           </div>
         </div>
 
-        <!-- Pestaña 4: Memoria, Sheets y API -->
         <div class="tab-pane" id="tabSystem">
           <div class="field">
             <label>Memoria persistente</label>
@@ -914,6 +938,7 @@
 
     const messagesEl = document.getElementById("messages");
     const promptInput = document.getElementById("promptInput");
+    const micOnceBtn = document.getElementById("micOnceBtn");
     const sendBtn = document.getElementById("sendBtn");
     const modeSelect = document.getElementById("modeSelect");
     const webSearchToggle = document.getElementById("webSearchToggle");
@@ -947,7 +972,6 @@
     const testVoiceBtn = document.getElementById("testVoiceBtn");
     const resetVoiceBtn = document.getElementById("resetVoiceBtn");
 
-    // Evolución
     const evoGoalInput = document.getElementById("evoGoalInput");
     const generateEvoBtn = document.getElementById("generateEvoBtn");
     const evoResultBox = document.getElementById("evoResultBox");
@@ -972,6 +996,7 @@
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
+    let singleRecognition = null;
     let jarvisActive = false;
     let isSpeaking = false;
     let isProcessing = false;
@@ -1192,7 +1217,6 @@
       setTimeout(() => settingsModal.classList.remove("open"), 450);
     });
 
-    // --- Módulo de Autoevolución y Mejora Asistida ---
     async function runEvolutionProposal(customGoal = null) {
       const goal = (customGoal !== null ? customGoal : evoGoalInput.value).trim();
       const apiKey = (apiKeyInput.value || localStorage.getItem(KEYS.apiKey) || "").trim();
@@ -1288,7 +1312,7 @@
     function renderMessages() {
       messagesEl.innerHTML = "";
       if (chatHistory.length === 0) {
-        addBubble("assistant", "Hola, soy SAFIRA. Puedo conversar, buscar en la web, reaccionar con stickers y evolucionar mi personalidad o proponerte mejoras en Ajustes.");
+        addBubble("assistant", "Hola, soy SAFIRA. Recuerda guardar tu API Key en Ajustes -> Memoria/API; luego puedes hablarme o usar el botón 🎤.");
         return;
       }
       chatHistory.forEach(m => addBubble(m.role, m.content, m.mode, m.sources || []));
@@ -1421,7 +1445,7 @@
 
     function initRecognition() {
       if (!SpeechRecognition) {
-        alert("Usa Chrome o Edge para comando de voz continuo.");
+        setAvatarState("En espera", "Voz no soportada aquí; usa 🎤 o teclado.");
         return false;
       }
       recognition = new SpeechRecognition();
@@ -1445,7 +1469,9 @@
       recognition.onerror = (e) => {
         if (e.error === "not-allowed") {
           setJarvisActive(false);
-          liveSub.textContent = "Permiso de micrófono denegado.";
+          liveSub.textContent = "Permiso de micrófono bloqueado.";
+        } else if (e.error === "network") {
+          liveSub.textContent = "Error de red en reconocimiento de voz.";
         }
       };
 
@@ -1464,8 +1490,11 @@
     }
 
     function handleVoiceCommand(transcript) {
-      const match = transcript.match(/(?:oye\s+|hola\s+)?(?:safira|zafira|saphira)[,:\s]*(.*)/i);
-      if (!match) return;
+      const match = transcript.match(/(?:oye\s+|hola\s+)?(?:safira|zafira|saphira|safyra|zafiro)[,:\s]*(.*)/i);
+      if (!match) {
+        liveSub.textContent = `Faltó decir "Safira": "${transcript}"`;
+        return;
+      }
 
       const cmd = (match[1] || "").trim();
       if (!cmd) {
@@ -1488,6 +1517,54 @@
 
       sendMessage(cmd, true);
     }
+
+    // Dictado directo con el botón 🎤 (sin requerir palabra clave)
+    micOnceBtn.addEventListener("click", () => {
+      if (!SpeechRecognition) {
+        alert("Tu navegador no soporta dictado por voz. Escribe tu mensaje en el cuadro.");
+        return;
+      }
+      if (isSpeaking && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+      }
+      if (jarvisActive && recognition) {
+        try { recognition.stop(); } catch (_) {}
+      }
+
+      singleRecognition = new SpeechRecognition();
+      singleRecognition.lang = modeSelect.value === "ingles" ? "en-US" : "es-CO";
+      singleRecognition.continuous = false;
+      singleRecognition.interimResults = false;
+
+      micOnceBtn.classList.add("recording");
+      setAvatarState("Escuchando", "Habla ahora...");
+
+      singleRecognition.onresult = (e) => {
+        const spoken = (e.results?.[0]?.[0]?.transcript || "").trim();
+        micOnceBtn.classList.remove("recording");
+        if (spoken) {
+          sendMessage(spoken, true);
+        } else {
+          setAvatarState("En espera", "No se detectó voz.");
+        }
+      };
+
+      singleRecognition.onerror = (e) => {
+        micOnceBtn.classList.remove("recording");
+        setAvatarState("En espera", e.error === "not-allowed" ? "Permiso de micrófono denegado." : "Error de micrófono.");
+      };
+
+      singleRecognition.onend = () => {
+        micOnceBtn.classList.remove("recording");
+      };
+
+      try {
+        singleRecognition.start();
+      } catch (_) {
+        micOnceBtn.classList.remove("recording");
+      }
+    });
 
     function setJarvisActive(active) {
       jarvisActive = active;
@@ -1572,7 +1649,8 @@
       if (!apiKey) {
         settingsModal.classList.add("open");
         openTabById("tabSystem");
-        setStatus("Ingresa tu Gemini API Key");
+        setStatus("Ingresa tu Gemini API Key para responder");
+        setAvatarState("En espera", "Falta API Key en Ajustes.");
         return;
       }
 
@@ -1582,7 +1660,7 @@
 
       if (overrideText === null) {
         promptInput.value = "";
-        promptInput.style.height = "42px";
+        promptInput.style.height = "40px";
       }
 
       isProcessing = true;
@@ -1636,7 +1714,7 @@
         await postToSheets({ action: "add_message", role: "assistant", mode, content: reply });
       } catch (err) {
         addBubble("assistant", `Error: ${err.message}`, mode);
-        setAvatarState("En espera", "Ocurrió un error.");
+        setAvatarState("En espera", `Error: ${err.message}`);
       } finally {
         isProcessing = false;
         sendBtn.disabled = false;
@@ -1695,8 +1773,8 @@
       }
     });
     promptInput.addEventListener("input", () => {
-      promptInput.style.height = "42px";
-      promptInput.style.height = `${Math.min(promptInput.scrollHeight, 120)}px`;
+      promptInput.style.height = "40px";
+      promptInput.style.height = `${Math.min(promptInput.scrollHeight, 110)}px`;
     });
 
     if ("speechSynthesis" in window) {
